@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+build/
+models/
+*.gguf
+.pytest_cache/
+commit_message.txt
+docs/
+
+# Local runtime and user data
+*.log
+custom_skills.json
+.welcome_shown
+settings.local.py
+*.local.py
+
+# OS noise
+Thumbs.db
+Desktop.ini
+.DS_Store
