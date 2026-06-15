@@ -16,7 +16,7 @@ def test_target_lang_is_configured():
 
 def test_model_path_under_app_root():
     assert settings.MODEL_PATH.startswith(settings.APP_ROOT)
-    assert settings.MODEL_PATH.endswith("SmolLM3-Q4_K_M.gguf")
+    assert settings.MODEL_PATH.endswith("qwen2.5-1.5b-instruct-q4_k_m.gguf")
 
 
 def test_no_posthog_config():

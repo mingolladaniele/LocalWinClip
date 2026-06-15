@@ -19,10 +19,11 @@ HOTKEY_MENU = "ctrl+alt"
 TARGET_LANG = "English"
 
 MODELS_DIR = os.path.join(APP_ROOT, "models")
-MODEL_FILE = "SmolLM3-Q4_K_M.gguf"
+MODEL_FILE = "qwen2.5-1.5b-instruct-q4_k_m.gguf"
 MODEL_PATH = os.path.join(MODELS_DIR, MODEL_FILE)
 MODEL_URL = (
-    "https://huggingface.co/ggml-org/SmolLM3-3B-GGUF/resolve/main/SmolLM3-Q4_K_M.gguf"
+    "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/"
+    "qwen2.5-1.5b-instruct-q4_k_m.gguf"
 )
 CONTEXT_SIZE = 2048
 TEMPERATURE = 0
