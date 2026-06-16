@@ -13,6 +13,7 @@ docs/
 # Local runtime and user data
 *.log
 custom_skills.json
+config.json
 .welcome_shown
 settings.local.py
 *.local.py

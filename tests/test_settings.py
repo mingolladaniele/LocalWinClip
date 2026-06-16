@@ -1,4 +1,4 @@
-from localwinclip import settings
+from localwinclip import config, settings
 
 
 def test_menu_hotkey_defined():
@@ -16,7 +16,11 @@ def test_target_lang_is_configured():
 
 def test_model_path_under_app_root():
     assert settings.MODEL_PATH.startswith(settings.APP_ROOT)
-    assert settings.MODEL_PATH.endswith("SmolLM3-Q4_K_M.gguf")
+    assert settings.MODEL_PATH.endswith(settings.MODEL_FILE)
+
+
+def test_config_path_under_app_root():
+    assert settings.CONFIG_PATH == config.config_path(settings.APP_ROOT)
 
 
 def test_no_posthog_config():

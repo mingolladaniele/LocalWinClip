@@ -23,13 +23,13 @@ https://github.com/user-attachments/assets/7bb86880-bbf9-4a4c-86fe-2f118e6d4bbc
 - **Offline after setup** - Once the model is cached, skills work without an internet connection.
 - **Minimal network use** - The only network call is a one-time Hugging Face download of the model file (~1.9 GB). User text is never transmitted.
 - **Clipboard-safe** - Auto-copy restores your previous clipboard contents after capture.
-- **Easy model swap** - Change `MODEL_FILE` and `MODEL_URL` in `localwinclip/settings.py` to point at a different GGUF; restart the app.
+- **Easy model swap** - Edit `config.json` under `%LOCALAPPDATA%\LocalWinClip\` to point at a different GGUF; restart the app.
 
 ## Features
 
 Built-in skills:
 
-- **Translate** - Translate selected text into the language set in `localwinclip/settings.py` (default: English).
+- **Translate** - Translate selected text into the language set in `config.json` (default: English).
 - **Fix grammar** - Correct spelling, grammar, and punctuation while keeping the original language.
 - **Summarize** - Condense the selection into a short summary.
 
@@ -50,12 +50,42 @@ Press `N` in the skill menu to create a new custom skill.
 
 The model downloads once to `%LOCALAPPDATA%\LocalWinClip\models\` (~1.9 GB). After that, skills work offline.
 
+## Configuration
+
+User-editable settings live in `%LOCALAPPDATA%\LocalWinClip\config.json`. The file is created automatically on first run with built-in defaults. Restart the app after changing model settings.
+
+Example:
+
+```json
+{
+  "target_lang": "French",
+  "model_file": "SmolLM3-Q4_K_M.gguf",
+  "model_url": "https://huggingface.co/ggml-org/SmolLM3-3B-GGUF/resolve/main/SmolLM3-Q4_K_M.gguf",
+  "context_size": 2048,
+  "temperature": 0
+}
+```
+
+| Field | Description |
+| --- | --- |
+| `target_lang` | Target language for the Translate skill |
+| `model_file` | GGUF filename stored under `models\` |
+| `model_url` | HTTPS download URL used when the model file is missing |
+| `context_size` | Model context window (tokens) |
+| `temperature` | Sampling temperature (`0` = deterministic) |
+
+Invalid or missing fields fall back to built-in defaults so the app still starts.
+
+Power users can override any field with environment variables, for example `LOCALWINCLIP_TARGET_LANG=German`.
+
 ## Change the target language
 
-Open `localwinclip/settings.py` and edit `TARGET_LANG`:
+Open `%LOCALAPPDATA%\LocalWinClip\config.json` and set `target_lang`:
 
-```python
-TARGET_LANG = "French"
+```json
+{
+  "target_lang": "French"
+}
 ```
 
 Restart the app. The Translate skill will use the new language in its prompt and menu description.
