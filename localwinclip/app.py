@@ -455,9 +455,8 @@ def main() -> None:
     popup = SkillMenuPopup(root)
 
     def open_skill_menu() -> None:
-        text = capture.grab_selection()
+        text = capture.grab_text_for_skill()
         if not text:
-            popup.present_error("No text selected.")
             return
         popup.present_menu(text)
 
