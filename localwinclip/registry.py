@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import Callable
 
 from . import custom_skills
-from .settings import TARGET_LANG
+from . import settings
 from .skills import grammar, summary, translation
 
 SkillHandler = Callable[[str], str]
@@ -25,12 +25,6 @@ class SkillEntry:
 
 _BUILTIN_CATALOG: tuple[SkillEntry, ...] = (
     SkillEntry(
-        id="translate",
-        title="Translate",
-        description=f"Translate selected text into {TARGET_LANG}.",
-        execute=translation.execute,
-    ),
-    SkillEntry(
         id="fix",
         title="Fix grammar",
         description="Correct spelling, grammar, and punctuation in the same language.",
@@ -43,6 +37,15 @@ _BUILTIN_CATALOG: tuple[SkillEntry, ...] = (
         execute=summary.execute,
     ),
 )
+
+
+def _translate_entry() -> SkillEntry:
+    return SkillEntry(
+        id="translate",
+        title="Translate",
+        description=f"Translate selected text into {settings.TARGET_LANG}.",
+        execute=translation.execute,
+    )
 
 
 def _custom_entries() -> list[SkillEntry]:
@@ -62,4 +65,4 @@ def _custom_entries() -> list[SkillEntry]:
 
 def list_skills() -> list[SkillEntry]:
     """Return built-in skills plus any user-defined custom skills."""
-    return list(_BUILTIN_CATALOG) + _custom_entries()
+    return [_translate_entry(), *_BUILTIN_CATALOG] + _custom_entries()
